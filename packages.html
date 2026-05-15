@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel Packages - ExploreWorld</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"/>
+  <style>
+    /*=======================
+  GLOBAL RESET & BASE STYLES
+=========================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: gray;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+  
+}
+
+/* Body Text Styles */
+p {
+  color: gray;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global Heading Styles */
+h1, h2, h3, h4, h5, h6 {
+  color: #002f6c;
+  font-family: Georgia, Garamond, "Playfair Display", "Libre Baskerville", serif;
+  text-align: center;
+}
+
+
+/*=======================
+  UTILITIES
+=========================*/
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-fill {
+  padding: 12px 25px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: orange;
+  color: white;
+}
+
+.btn:hover {
+  background: #444;
+  transition: 0.3s;
+}
+
+/*=======================
+  HEADER
+=========================*/
+.header {
+  background: #333;
+  padding: 15px 0;
+  color: #fff;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand .highlight {
+  color: orange;
+}
+
+.nav-links a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+}
+
+.header-icons i {
+  font-size: 18px;
+  color: #fff;
+  margin-left: 15px;
+  cursor: pointer;
+}
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin: 15px 0 10px;
+      font-weight: 600;
+      color: #1680ac;
+      font-family: Georgia, Garamond, "Playfair Display", "Libre Baskerville", serif;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: gray;
+      font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+    }
+
+    .badges {
+      margin-bottom: 10px;
+    }
+
+    /* Badge styles */
+    .badge {
+      display: inline-block;
+      background: #1680ac;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+      user-select: none;
+    }
+
+    .rating {
+      color: #f5a623; /* gold color */
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #27ae60;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: #000;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-book {
+      display: inline-block;
+      margin-top: 15px;
+      background: #0d0d0e;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-book:hover {
+      background: #0d0d0e;
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin: 30px auto 0;
+      text-align: center;
+      background: #0d0d0e;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-back:hover {
+      background: #0d0d0e;
+    }
+
+    .minimal-footer {
+  background: linear-gradient(to right, #001f3f, #001a35);
+  color: #ffffff;
+  padding: 40px 20px 20px;
+  font-family: 'Lato', sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-section {
+  flex: 1 1 200px;
+  min-width: 200px;
+}
+
+.footer-section h3,
+.footer-section h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #ffe066;
+  text-align: left;
+}
+
+.footer-section p,
+.footer-section li,
+.footer-section a {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+  text-decoration: none;
+  text-align: left;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li a:hover {
+  text-decoration: underline;
+  color: #ffe066;
+}
+
+/* Newsletter */
+.footer-section.newsletter form {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.footer-section.newsletter input {
+  flex: 1;
+  padding: 8px 14px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.footer-section.newsletter button {
+  background: #ffe066;
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.footer-section.newsletter button:hover {
+  background: #ffc107;
+}
+
+/* Icons */
+.footer-icons a {
+  color: #ffffff;
+  font-size: 18px;
+  margin-right: 15px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-icons a:hover {
+  color: #ffe066;
+  transform: scale(1.2);
+}
+
+/* Bottom Text */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .footer-section form {
+    justify-content: center;
+  }
+}
+
+/*=======================
+  MODAL STYLES
+=========================*/
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #f1f1f1;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.modal-content .btn {
+  width: 100%;
+  background: black;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.modal-content p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Hamburger toggle button */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/*=======================
+  MEDIA QUERIES
+=========================*/
+/* Responsive nav for mobile */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #121212;
+    margin-top: 10px;
+    padding: 10px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a,
+  .nav-links button {
+    padding: 12px 20px;
+    text-align: left;
+    width: 100%;
+  }
+
+  .btn-outline,
+  .btn-fill {
+    margin: 5px 0;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+<header class="header"> 
+  <div class="container">
+    <a href="#" class="brand">ExploreWorld</a>
+
+    <!-- Hamburger button (mobile only) -->
+    <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+
+    <!-- Navigation links -->
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="packages.html">Packages</a>
+      <a href="contact.html">Contact</a>
+
+      <button class="btn-outline" onclick="openModal('loginModal')">Login</button>
+      <button class="btn-fill" onclick="openModal('signupModal')">Sign Up</button>
+    </nav>
+  </div>
+</header><br>
+  <div class="container">
+    <h1>Our Travel Packages</h1><br>
+    
+    <div class="cards">
+  <div class="card">
+    <img src="images/rome.jpg" alt="Rome Adventure">
+    <h3>Rome Adventure</h3>
+    <div class="rating">★★★★☆ 4.2</div>
+    <p>4 nights, Colosseum tour, Vatican visit, and Italian cuisine tasting.</p>
+    <div class="badges">
+      <span class="badge">Flight Included</span>
+      <span class="badge">Meals Included</span>
+    </div>
+    <span class="price">$1,299/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/tokyo.jpg" alt="Tokyo Explorer">
+    <h3>Tokyo Explorer</h3>
+    <div class="rating">★★★★☆ 4.5</div>
+    <p>6 nights, Shibuya, Mt. Fuji day trip, and sushi masterclass.</p>
+    <div class="badges">
+      <span class="badge">Flight Included</span>
+      <span class="badge">Guided Tours</span>
+    </div>
+    <span class="price">$1,899/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/newyork.jpg" alt="NYC City Lights">
+    <h3>NYC City Lights</h3>
+    <div class="rating">★★★★☆ 4.3</div>
+    <p>3 nights in Manhattan, Broadway show, and skyline dinner cruise.</p>
+    <div class="badges">
+      <span class="badge">Hotel Included</span>
+      <span class="badge">City Pass</span>
+    </div>
+    <span class="price">$1,149/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/sydney.jpg" alt="Sydney Escape">
+    <h3>Sydney Escape</h3>
+    <div class="rating">★★★★☆ 4.4</div>
+    <p>5 nights, Sydney Harbour cruise, and Blue Mountains tour.</p>
+    <div class="badges">
+      <span class="badge">Excursions</span>
+      <span class="badge">Airport Transfers</span>
+    </div>
+    <span class="price">$1,799/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/dubai.jpg" alt="Dubai Luxe Tour">
+    <h3>Dubai Luxe Tour</h3>
+    <div class="rating">★★★★☆ 4.1</div>
+    <p>4 nights in 5-star hotel, desert safari, and Burj Khalifa visit.</p>
+    <div class="badges">
+      <span class="badge">Luxury Package</span>
+      <span class="badge">Daily Breakfast</span>
+    </div>
+    <span class="price">$1,599/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/cape-town.jpg" alt="Cape Town Adventure">
+    <h3>Cape Town Adventure</h3>
+    <div class="rating">★★★★☆ 4.3</div>
+    <p>7 nights with Table Mountain and wine region tours.</p>
+    <div class="badges">
+      <span class="badge">Guided Tours</span>
+      <span class="badge">Breakfast</span>
+    </div>
+    <span class="price">$1,599/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/london.jpg" alt="London Classic Tour">
+    <h3>London Classic Tour</h3>
+    <div class="rating">★★★★☆ 4.4</div>
+    <p>5 nights with Big Ben, Tower Bridge, and Harry Potter studio visit.</p>
+    <div class="badges">
+      <span class="badge">Flight Included</span>
+      <span class="badge">City Pass</span>
+    </div>
+    <span class="price">$1,549/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/istanbul.jpg" alt="Istanbul Cultural Tour">
+    <h3>Istanbul Cultural Tour</h3>
+    <div class="rating">★★★★☆ 4.2</div>
+    <p>6 nights exploring Hagia Sophia, Bosphorus cruise & Grand Bazaar.</p>
+    <div class="badges">
+      <span class="badge">Flight Included</span>
+      <span class="badge">Historical Sites</span>
+    </div>
+    <span class="price">$1,399/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/rio.jpg" alt="Rio Carnival Escape">
+    <h3>Rio Carnival Escape</h3>
+    <div class="rating">★★★★☆ 4.3</div>
+    <p>5 nights with Christ the Redeemer, beach tours, and Samba show.</p>
+    <div class="badges">
+      <span class="badge">Carnival Access</span>
+      <span class="badge">Beachfront Hotel</span>
+    </div>
+    <span class="price">$1,599/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/singapore.jpg" alt="Singapore Highlights">
+    <h3>Singapore Highlights</h3>
+    <div class="rating">★★★★☆ 4.6</div>
+    <p>5 nights, Gardens by the Bay, Marina Bay Sands SkyPark, and local tour.</p>
+    <div class="badges">
+      <span class="badge">Flight Included</span>
+      <span class="badge">City Tour</span>
+    </div>
+    <span class="price">$1,749/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/amsterdam.jpg" alt="Amsterdam Canal Tour">
+    <h3>Amsterdam Canal Tour</h3>
+    <div class="rating">★★★★☆ 4.4</div>
+    <p>4 nights with canal cruise, Van Gogh museum, and bike tour.</p>
+    <div class="badges">
+      <span class="badge">Bike Friendly</span>
+      <span class="badge">Museum Pass</span>
+    </div>
+    <span class="price">$1,449/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/barcelona.jpg" alt="Barcelona Art & Tapas">
+    <h3>Barcelona Art & Tapas</h3>
+    <div class="rating">★★★★☆ 4.5</div>
+    <p>5 nights with Gaudí tour, flamenco show, and tapas tastings.</p>
+    <div class="badges">
+      <span class="badge">Art & Culture</span>
+      <span class="badge">Gastronomy</span>
+    </div>
+    <span class="price">$1,599/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card"> 
+  <img src="images/moscow.jpg" alt="Moscow Heritage Tour">
+  <h3>Moscow Heritage Tour</h3>
+  <div class="rating">★★★★☆ 4.1</div>
+  <p>4 nights, explore Red Square, Kremlin, St. Basil’s Cathedral & river cruise.</p>
+  <div class="badges">
+    <span class="badge">City Tour</span>
+    <span class="badge">Museum Entry Included</span>
+  </div>
+  <span class="price">$799 / person</span><br><br>
+  <a href="contact.html" class="btn" target="_blank">Book Now</a>
+</div>
+
+<div class="card"> 
+  <img src="images/seoul.jpg" alt="Seoul Explorer Package">
+  <h3>Seoul Explorer Package</h3>
+  <div class="rating">★★★★☆ 4.4</div>
+  <p>6 nights, modern Seoul, palaces, night markets & Han River cycling.</p>
+  <div class="badges">
+    <span class="badge">City + Nature</span>
+    <span class="badge">Guided Tour</span>
+  </div>
+  <span class="price">$999 / person</span><br><br>
+  <a href="contact.html" class="btn" target="_blank">Book Now</a>
+</div>
+
+<div class="card"> 
+  <img src="images/cairo.jpg" alt="Cairo & Pyramids Adventure">
+  <h3>Cairo & Pyramids Adventure</h3>
+  <div class="rating">★★★★☆ 4.0</div>
+  <p>5 nights, ancient pyramids, Sphinx, Nile dinner cruise & museum visits.</p>
+  <div class="badges">
+    <span class="badge">History Tour</span>
+    <span class="badge">Desert Safari Optional</span>
+  </div>
+  <span class="price">$749 / person</span><br><br>
+  <a href="contact.html" class="btn" target="_blank">Book Now</a>
+</div>
+
+<div class="card"> 
+  <img src="images/canada.jpg" alt="Canada Nature Escape">
+  <h3>Canada Nature Escape</h3>
+  <div class="rating">★★★★☆ 4.3</div>
+  <p>7 nights, Rockies, Banff, Lake Louise, and scenic wildlife tour.</p>
+  <div class="badges">
+    <span class="badge">Nature</span>
+    <span class="badge">Lodge Stay</span>
+  </div>
+  <span class="price">$1,149 / person</span><br><br>
+  <a href="contact.html" class="btn" target="_blank">Book Now</a>
+</div>
+
+  <div class="card">
+    <img src="images/greece.jpg" alt="Greek Island Escape">
+    <h3>Greek Island Escape</h3>
+    <div class="rating">★★★★☆ 4.5</div>
+    <p>6 nights, Santorini + Mykonos, ferry transfer, and sunset cruise.</p>
+    <div class="badges">
+      <span class="badge">Island Hopping</span>
+      <span class="badge">Breakfast Included</span>
+    </div>
+    <span class="price">$1,699/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card">
+    <img src="images/japan.jpg" alt="Japan Culture Tour">
+    <h3>Japan Culture Tour</h3>
+    <div class="rating">★★★★★ 4.9</div>
+    <p>7 nights, Tokyo + Kyoto, temples, tea ceremony, and bullet train ride.</p>
+    <div class="badges">
+      <span class="badge">Guided</span>
+      <span class="badge">Rail Pass Included</span>
+    </div>
+    <span class="price">$2,199/ person</span><br><br>
+    <a href="contact.html" class="btn" target="_blank">Book Now</a>
+  </div>
+
+  <div class="card"> 
+  <img src="images/italy.jpg" alt="Italy Classics Tour">
+  <h3>Italy Classics Tour</h3>
+  <div class="rating">★★★★☆ 4.6</div>
+  <p>8 nights, Rome, Florence & Venice with art tours and vineyard lunch.</p>
+  <div class="badges">
+    <span class="badge">Cultural</span>
+    <span class="badge">Multi-city</span>
+  </div>
+  <span class="price">$1,099 / person</span><br><br>
+  <a href="contact.html" class="btn" target="_blank">Book Now</a>
+</div>
+
+<div class="card"> 
+  <img src="images/thailand.jpg" alt="Thailand Highlights Package">
+  <h3>Thailand Highlights Package</h3>
+  <div class="rating">★★★★☆ 4.4</div>
+  <p>7 nights, Bangkok, Phuket, temples, beaches, and food tours.</p>
+  <div class="badges">
+    <span class="badge">Beach + Culture</span>
+    <span class="badge">Flights Included</span>
+  </div>
+  <span class="price">$899 / person</span><br><br>
+  <a href="contact.html" class="btn" target="_blank">Book Now</a>
+</div>
+
+</div>
+    <div style="text-align: center;">
+      <a href="index.html" class="btn-back">← Back to Home</a><br>
+    </div>
+</div>
+<br>
+<footer class="minimal-footer">
+  <div class="footer-content">
+    
+    <!-- Column 1: Logo / Description -->
+    <div class="footer-section about">
+      <h2>ExploreWorld</h2>
+      <p>Discover destinations, plan adventures, and travel smarter.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-section links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Newsletter -->
+    <div class="footer-section newsletter">
+      <h3>Stay Updated</h3>
+      <form>
+        <input type="email" placeholder="Your Email" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+
+    <!-- Column 4: Icons -->
+    <div class="footer-section icons">
+      <h3>Follow Us</h3>
+      <div class="footer-icons">
+        <a href="https://www.facebook.com/share/1AYFnFTziu/" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/JustExplore_?t=w_iL4qOniwwjg16J1FARvw&s=09" title="Twitter" target="_blank"><i class="fab fa-twitter" ></i></a>
+        <a href="https://www.instagram.com/explore_world_by_love?igsh=YnRiNnM4ejdkc3Zh" title="Instagram" target="_blank"><i class="fab fa-instagram" ></i></a>
+        <a href="https://youtube.com/@exploretheworld4k?si=Rrhw7Xi-J4LqUfbB" title="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 ExploreWorld — All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Login Modal -->
+  <div id="loginModal" class="modal">
+  <div class="modal-content">
+    <h2>Login</h2>
+    <form method="POST" action="login.php">
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="#" onclick="switchModal('loginModal','signupModal')">Sign Up</a></p>
+  </div>
+</div>
+
+
+  <!-- Sign Up Modal -->
+  <div id="signupModal" class="modal">
+  <div class="modal-content">
+    <h2>Sign Up</h2>
+    <form method="POST" action="signup.php">
+      <input type="text" name="username" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button class="btn" type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="#" onclick="switchModal('signupModal','loginModal')">Login</a></p>
+  </div>
+</div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    function switchModal(hideId, showId) {
+      closeModal(hideId);
+      openModal(showId);
+    }
+    window.onclick = function (event) {
+      ['loginModal', 'signupModal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (event.target == modal) modal.style.display = 'none';
+      });
+    };
+
+   
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+
+
+
+// Modal Handling
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal() {
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.style.display = 'none';
+  });
+}
+
+window.onclick = function(event) {
+  document.querySelectorAll('.modal').forEach(modal => {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+};
+
+  </script>
+
+</body>
+</html>

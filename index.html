@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExploreWorld - Travel Agency</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"/>
+  <style>
+   /*=======================
+  IMPORT FONTS & VARIABLES
+=========================*/
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;900&display=swap");
+
+:root {
+  --font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+  --font-color-primary: #fff;
+  --font-color-secundary: #1680ac;
+  --font-color-menu: #222;
+  --bg-primary: #2696e9;
+  --bg-secundary: #fff;
+}
+
+/*=======================
+  GLOBAL RESET & BASE STYLES
+=========================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: gray;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+}
+
+/* Body Text Styles */
+p {
+  color: gray;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global Heading Styles */
+h1, h2, h3, h4, h5, h6 {
+  color: #002f6c;
+  font-family: Georgia, Garamond, "Playfair Display", "Libre Baskerville", serif;
+  text-align: center;
+}
+
+
+/*=======================
+  UTILITIES
+=========================*/
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-fill {
+  padding: 12px 25px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: orange;
+  color: white;
+}
+
+.btn:hover {
+  background: #444;
+  transition: 0.3s;
+}
+
+/*=======================
+  HEADER
+=========================*/
+.header {
+  background: #333;
+  padding: 15px 0;
+  color: #fff;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand .highlight {
+  color: orange;
+}
+
+.nav-links a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+}
+
+.header-icons i {
+  font-size: 18px;
+  color: #fff;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+/*=======================
+  HERO SECTION
+=========================*/
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.hero-content {
+  color: #fff;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 25px;
+  color:black;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+}
+
+.slider-navigation {
+  position: absolute;
+  bottom: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+/*=======================
+  CARDS
+=========================*/
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.section-title {
+  font-size: 36px; 
+  color: #002f6c; 
+  font-family: Georgia, Garamond, 'Playfair Display', 'Libre Baskerville', serif;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  margin: 15px 0 10px;
+  font-weight: 600;
+  color: var(--font-color-secundary);
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.rating {
+  color: #f5a623;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.map-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--font-color-secundary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.map-link i {
+  margin-right: 6px;
+}
+
+.map-link:hover {
+  text-decoration: underline;
+}
+
+.badges {
+  margin-bottom: 10px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--font-color-secundary);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 6px;
+  user-select: none;
+}
+
+.weather {
+  font-size: 14px;
+  color: #555;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.weather i {
+  color: #f39c12;
+}
+
+.price {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.btn {
+      background: #000;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-book {
+      display: inline-block;
+      margin-top: 15px;
+      background: #0d0d0e;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-book:hover {
+      background: #0d0d0e;
+    }
+
+    .section-title h2{
+      font-size: 2.7em;
+    }
+
+/*=======================
+  ABOUT & CONTACT
+=========================*/
+.about p {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact input,
+.contact textarea,
+.contact select,
+.contact input[type="date"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/*=======================
+  FOOTER
+=========================*/
+.minimal-footer {
+  background: linear-gradient(to right, #001f3f, #001a35);
+  color: #ffffff;
+  padding: 40px 20px 20px;
+  font-family: 'Lato', sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-section {
+  flex: 1 1 200px;
+  min-width: 200px;
+}
+
+.footer-section h3,
+.footer-section h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #ffe066;
+  text-align: left;
+}
+
+.footer-section p,
+.footer-section li,
+.footer-section a {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+  text-decoration: none;
+  text-align: left;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li a:hover {
+  text-decoration: underline;
+  color: #ffe066;
+}
+
+/* Newsletter */
+.footer-section.newsletter form {
+  display: flex;
+  border: 1px solid gray;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.footer-section.newsletter input {
+  flex: 1;
+  padding: 8px 14px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.footer-section.newsletter button {
+  background: #ffe066;
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.footer-section.newsletter button:hover {
+  background: #ffc107;
+}
+
+/* Icons */
+.footer-icons a {
+  color: #ffffff;
+  font-size: 18px;
+  margin-right: 15px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-icons a:hover {
+  color: #ffe066;
+  transform: scale(1.2);
+}
+
+/* Bottom Text */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .footer-section form {
+    justify-content: center;
+  }
+}
+
+
+/*=======================
+  MODAL STYLES
+=========================*/
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #f1f1f1;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.modal-content .btn {
+  width: 100%;
+  background: black;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.modal-content p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Hamburger toggle button */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/*=======================
+  MEDIA QUERIES
+=========================*/
+/* Responsive nav for mobile */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #121212;
+    margin-top: 10px;
+    padding: 10px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a,
+  .nav-links button {
+    padding: 12px 20px;
+    text-align: left;
+    width: 100%;
+  }
+
+  .btn-outline,
+  .btn-fill {
+    margin: 5px 0;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+<header class="header"> 
+  <div class="container">
+    <a href="#" class="brand">ExploreWorld</a>
+
+    <!-- Hamburger button (mobile only) -->
+    <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+
+    <!-- Navigation links -->
+    <nav class="nav-links" id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="contact.html" target="_blank">Contact</a>
+
+      <button class="btn-outline" onclick="openModal('loginModal')">Login</button>
+      <button class="btn-fill" onclick="openModal('signupModal')">Sign Up</button>
+    </nav>
+  </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+  <video class="background-video" src="video1.mp4" autoplay muted loop></video>
+  <div class="hero-content">
+    <h1>ADVENTURE IS WORTHWHILE</h1>
+    <p>Discover New Places With Us, Adventure Awaitss</p>
+    <a href="#destinations" class="btn-primary">Discover More</a>
+  </div>
+</section>
+<br>
+  <section id="destinations" class="section">
+    <div class="container">
+      <h2 class="section-title">Popular Destinations</h2><br>
+      <div class="cards">
+  <div class="card">
+    <img src="images/paris.jpg" alt="Paris">
+    <h3>Paris</h3>
+    <div class="rating">★★★★☆ 4.7</div>
+    <a href="https://www.google.com/maps/place/Paris,+France/@48.8589634,2.1822264,11z/data=!3m1!4b1!4m6!3m5!1s0x47e66e1f06e2b70f:0x40b82c3688c9460!8m2!3d48.8575475!4d2.3513765!16zL20vMDVxdGo?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link">
+      <i class="fas fa-map-marker-alt"></i>View on map
+    </a>
+    <div class="badges">
+      <span class="badge">Best: Apr–Jun</span>
+      <span class="badge">Travel: 7h 30m</span>
+    </div>
+    <p>City of love and lights!</p>
+    <div class="weather"><i class="fas fa-sun"></i> Avg 18°C</div>
+  </div>
+
+  <div class="card">
+    <img src="images/maldives.jpg" alt="Maldives">
+    <h3>Maldives</h3>
+    <div class="rating">★★★★★ 4.8</div>
+    <a href="https://www.google.com/maps/place/Maldives/@3.1098286,67.9402526,6z/data=!3m1!4b1!4m6!3m5!1s0x24b599bfaafb7bbd:0x414509e181956289!8m2!3d3.202778!4d73.22068!16zL20vMDR0eTg?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link">
+      <i class="fas fa-map-marker-alt"></i>View on map
+    </a>
+    <div class="badges">
+      <span class="badge">Best: Nov–Apr</span>
+      <span class="badge">Travel: 10h 20m</span>
+    </div>
+    <p>Pristine beaches and luxury resorts.</p>
+    <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 28°C</div>
+  </div>
+
+  <div class="card">
+    <img src="images/bali.jpg" alt="Bali">
+    <h3>Bali</h3>
+    <div class="rating">★★★★☆ 4.6</div>
+    <a href="https://www.google.com/maps/place/Bali,+Indonesia/@-8.450542,113.7519428,8z/data=!3m1!4b1!4m6!3m5!1s0x2dd141d3e8100fa1:0x24910fb14b24e690!8m2!3d-8.4095178!4d115.188916!16s%2Fg%2F121hxh1j?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link">
+      <i class="fas fa-map-marker-alt"></i>View on map
+    </a>
+    <div class="badges">
+      <span class="badge">Best: Apr–Oct</span>
+      <span class="badge">Travel: 11h 10m</span>
+    </div>
+    <p>Tropical paradise and vibrant culture.</p>
+    <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 27°C</div>
+  </div>
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+  <a href="destinations.html" class="btn" target="_blank" >More Destinations</a>
+</div><br>
+    </div>
+  </section>
+<br><br>
+  <section id="packages" class="section">
+  <div class="container">
+    <h2 class="section-title">Travel Packages</h2>
+    <div class="cards">
+      <!-- Package 1 -->
+      <div class="card">
+        <img src="images/paris.jpg" alt="Romantic Paris Getaway">
+        <h3>Romantic Paris Getaway</h3>
+        <div class="rating">★★★★☆ 4.7</div>
+        <p>5 nights in a luxury hotel, Eiffel Tower tour, Seine cruise, and more.</p>
+        <div class="badges">
+          <span class="badge">Flight Included</span>
+          <span class="badge">Meals Included</span>
+        </div>
+        <span class="price">$1,499/ person</span><br>
+        <a href="contact.html" class="btn" target="_blank">Book Now</a>
+      </div>
+
+      <!-- Package 2 -->
+      <div class="card">
+        <img src="images/maldives.jpg" alt="Maldives Beach Escape">
+        <h3>Maldives Beach Escape</h3>
+        <div class="rating">★★★★★ 4.9</div>
+        <p>7 nights overwater villa, snorkeling, sunset dinners, and spa treatment.</p>
+        <div class="badges">
+          <span class="badge">Luxury Stay</span>
+          <span class="badge">Couple Special</span>
+        </div>
+        <span class="price">$2,299/ person</span><br>
+        <a href="contact.html" class="btn" target="_blank">Book Now</a>
+      </div>
+
+      <!-- Package 3 -->
+      <div class="card">
+        <img src="images/bali.jpg" alt="Bali Cultural Retreat">
+        <h3>Bali Cultural Retreat</h3>
+        <div class="rating">★★★★☆ 4.6</div>
+        <p>6 nights with yoga sessions, local village tours, and traditional meals.</p>
+        <div class="badges">
+          <span class="badge">Culture</span>
+          <span class="badge">Wellness</span>
+        </div>
+        <span class="price">$1,199/ person</span><br>
+        <a href="contact.html" class="btn" target="_blank">Book Now</a>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+  <a href="packages.html" class="btn" target="_blank" >More Packages</a>
+</div>
+  </div><br><br>
+</section>
+
+
+  <!-- ABOUT SECTION -->
+<section id="about" class="section about">
+  <div class="container">
+    <h2 class="section-title">About Us</h2>
+    <p style="color: gray; font-family: Helvetica, Lato, sans-serif;">
+      At <strong>ExploreWorld</strong>, we're passionate about helping you explore the beauty of the world. 
+      Whether you're dreaming of a romantic Parisian escape, a tropical Maldives adventure, or a spiritual retreat in Bali, 
+      our team ensures every detail of your journey is seamless and unforgettable.
+    </p><br>
+    <p style="color: gray; font-family: Helvetica, Lato, sans-serif;">
+      With over 10 years of experience in crafting personalized travel experiences, we pride ourselves on our dedication 
+      to customer satisfaction, safety, and cultural authenticity. Our global partnerships with premium hotels, tour operators, 
+      and local guides ensure that you receive the best quality and value.
+    </p><br>
+    <p style="color: #002f6c; font-family: Georgia, Garamond, serif; text-align:center; font-size: 36px;">
+      Why choose us?
+    </p>
+    <ul style="max-width: 700px; margin: 0 auto; text-align: left; color: gray; list-style-type: disc; padding-left: 40px; font-family: Helvetica, Lato, sans-serif;" ">
+      <li>Handpicked destinations and packages tailored to all budgets.</li>
+      <li>24/7 customer support throughout your journey.</li>
+      <li>Expert travel planners with insider knowledge.</li>
+      <li>Secure bookings and flexible cancellations.</li>
+    </ul><br>
+    <p style="color: gray; font-family: Helvetica, Lato, sans-serif;">
+      Join thousands of happy travelers who have discovered the world through us. 
+      Let ExploreWorld be your gateway to unforgettable memories!
+    </p>
+  </div>
+    <div style="text-align: center; margin-top: 30px;">
+  <a href="about.html" class="btn" target="_blank" >More AboutUs</a>
+</div>
+  </section>
+<br><br>
+  <footer class="minimal-footer">
+  <div class="footer-content">
+    
+    <!-- Column 1: Logo / Description -->
+    <div class="footer-section about">
+      <h2>ExploreWorld</h2>
+      <p>Discover destinations, plan adventures, and travel smarter.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-section links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Newsletter -->
+    <div class="footer-section newsletter">
+      <h3>Stay Updated</h3>
+      <form>
+        <input type="email" placeholder="Your Email" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+
+    <!-- Column 4: Icons -->
+    <div class="footer-section icons">
+      <h3>Follow Us</h3>
+      <div class="footer-icons">
+        <a href="https://www.facebook.com/share/1AYFnFTziu/" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/JustExplore_?t=w_iL4qOniwwjg16J1FARvw&s=09" title="Twitter" target="_blank"><i class="fab fa-twitter" ></i></a>
+        <a href="https://www.instagram.com/explore_world_by_love?igsh=YnRiNnM4ejdkc3Zh" title="Instagram" target="_blank"><i class="fab fa-instagram" ></i></a>
+        <a href="https://youtube.com/@exploretheworld4k?si=Rrhw7Xi-J4LqUfbB" title="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 ExploreWorld — All rights reserved.</p>
+  </div>
+</footer>
+
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <h2>Thank you for your booking!</h2>
+      <p>We will contact you shortly with the details.</p>
+      <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+<!-- Login Modal -->
+  <div id="loginModal" class="modal">
+  <div class="modal-content">
+    <h2>Login</h2>
+    <form method="POST" action="login.php">
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="#" onclick="switchModal('loginModal','signupModal')">Sign Up</a></p>
+  </div>
+</div>
+
+
+  <!-- Sign Up Modal -->
+  <div id="signupModal" class="modal">
+  <div class="modal-content">
+    <h2>Sign Up</h2>
+    <form method="POST" action="signup.php">
+      <input type="text" name="username" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button class="btn" type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="#" onclick="switchModal('signupModal','loginModal')">Login</a></p>
+  </div>
+</div>
+
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    function switchModal(hideId, showId) {
+      closeModal(hideId);
+      openModal(showId);
+    }
+    window.onclick = function (event) {
+      ['loginModal', 'signupModal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (event.target == modal) modal.style.display = 'none';
+      });
+    };
+
+   
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+  const video = document.querySelector('.background-video');
+
+  // Optional: Toggle mute on click
+  video.addEventListener('click', () => {
+    video.muted = !video.muted;
+  });
+
+  // Optional: Start playing on page load (in case autoplay fails on some browsers)
+  window.addEventListener('load', () => {
+    video.play().catch(err => {
+      console.log("Autoplay blocked. Video must be interacted with first.");
+    });
+  });
+
+
+// Modal Handling
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal() {
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.style.display = 'none';
+  });
+}
+
+window.onclick = function(event) {
+  document.querySelectorAll('.modal').forEach(modal => {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+};
+
+// Contact Form Submission
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('bookingModal').style.display = 'flex';
+  this.reset();
+});
+
+
+  </script>
+</body>
+</html>

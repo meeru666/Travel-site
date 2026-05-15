@@ -1,0 +1,864 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>More Destinations - ExploreWorld</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"/>
+  <style>
+   /*=======================
+  GLOBAL RESET & BASE STYLES
+=========================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: gray;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+  
+}
+
+/* Body Text Styles */
+p {
+  color: gray;
+  font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global Heading Styles */
+h1, h2, h3, h4, h5, h6 {
+  color: #002f6c;
+  font-family: Georgia, Garamond, "Playfair Display", "Libre Baskerville", serif;
+  text-align: center;
+}
+
+
+/*=======================
+  UTILITIES
+=========================*/
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-fill {
+  padding: 12px 25px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: orange;
+  color: white;
+}
+
+.btn:hover {
+  background: #444;
+  transition: 0.3s;
+}
+
+/*=======================
+  HEADER
+=========================*/
+.header {
+  background: #333;
+  padding: 15px 0;
+  color: #fff;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand .highlight {
+  color: orange;
+}
+
+.nav-links a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+}
+
+.header-icons i {
+  font-size: 18px;
+  color: #fff;
+  margin-left: 15px;
+  cursor: pointer;
+}
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin: 15px 0 10px;
+      font-weight: 600;
+      color: #1680ac;
+      font-family: Georgia, Garamond, "Playfair Display", "Libre Baskerville", serif;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: gray;
+      font-family: Helvetica, Lato, "Proxima Nova", sans-serif;
+    }
+
+    /* Rating stars */
+    .rating {
+      color: #f5a623; /* gold color */
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    /* Map link */
+    .map-link {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: #1680ac;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .map-link i {
+      margin-right: 6px;
+    }
+    .map-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Badges container */
+    .badges {
+      margin-bottom: 10px;
+    }
+
+    /* Badge styles */
+    .badge {
+      display: inline-block;
+      background: #1680ac;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 6px;
+      user-select: none;
+    }
+
+    /* Weather info */
+    .weather {
+      font-size: 14px;
+      color: #555;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .weather i {
+      color: #f39c12; /* sun/yellow */
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin: 30px auto 0;
+      text-align: center;
+      background: #0d0d0e;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-back:hover {
+      background: #0d0d0e;
+    }
+
+    .minimal-footer {
+  background: linear-gradient(to right, #001f3f, #001a35);
+  color: #ffffff;
+  padding: 40px 20px 20px;
+  font-family: 'Lato', sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-section {
+  flex: 1 1 200px;
+  min-width: 200px;
+}
+
+.footer-section h3,
+.footer-section h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #ffe066;
+  text-align: left;
+}
+
+.footer-section p,
+.footer-section li,
+.footer-section a {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+  text-decoration: none;
+  text-align: left;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li a:hover {
+  text-decoration: underline;
+  color: #ffe066;
+}
+
+/* Newsletter */
+.footer-section.newsletter form {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.footer-section.newsletter input {
+  flex: 1;
+  padding: 8px 14px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.footer-section.newsletter button {
+  background: #ffe066;
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.footer-section.newsletter button:hover {
+  background: #ffc107;
+}
+
+/* Icons */
+.footer-icons a {
+  color: #ffffff;
+  font-size: 18px;
+  margin-right: 15px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-icons a:hover {
+  color: #ffe066;
+  transform: scale(1.2);
+}
+
+/* Bottom Text */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .footer-section form {
+    justify-content: center;
+  }
+}
+
+/*=======================
+  MODAL STYLES
+=========================*/
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #f1f1f1;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.modal-content .btn {
+  width: 100%;
+  background: black;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.modal-content p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Hamburger toggle button */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/*=======================
+  MEDIA QUERIES
+=========================*/
+/* Responsive nav for mobile */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #121212;
+    margin-top: 10px;
+    padding: 10px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a,
+  .nav-links button {
+    padding: 12px 20px;
+    text-align: left;
+    width: 100%;
+  }
+
+  .btn-outline,
+  .btn-fill {
+    margin: 5px 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+<header class="header"> 
+  <div class="container">
+    <a href="#" class="brand">ExploreWorld</a>
+
+    <!-- Hamburger button (mobile only) -->
+    <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+
+    <!-- Navigation links -->
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="packages.html">Packages</a>
+      <a href="contact.html">Contact</a>
+
+      <button class="btn-outline" onclick="openModal('loginModal')">Login</button>
+      <button class="btn-fill" onclick="openModal('signupModal')">Sign Up</button>
+    </nav>
+  </div>
+</header><br>
+  <div class="container">
+    <h1>Explore More Destinations</h1>
+    <br>
+    <div class="cards">
+
+      <div class="card">
+        <img src="images/rome.jpg" alt="Rome">
+        <h3>Rome</h3>
+        <div class="rating">★★★★☆ 4.2</div>
+        <a href="https://www.google.com/maps/place/Rome,+Metropolitan+City+of+Rome+Capital,+Italy/@41.9101108,12.2063509,10z/data=!3m1!4b1!4m6!3m5!1s0x132f6196f9928ebb:0xb90f770693656e38!8m2!3d41.8967068!4d12.4822025!16zL20vMDZjNjI?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Apr-Jun</span>
+          <span class="badge">Travel: 3h 30m</span>
+        </div>
+        <p>Ancient history and vibrant streets.</p>
+        <div class="weather"><i class="fas fa-sun"></i> Avg 22°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/tokyo.jpg" alt="Tokyo">
+        <h3>Tokyo</h3>
+        <div class="rating">★★★★☆ 4.5</div>
+        <a href="https://www.google.com/maps/place/Tokyo,+Japan/@35.4849421,137.1290835,7z/data=!3m1!4b1!4m6!3m5!1s0x605d1b87f02e57e7:0x2e01618b22571b89!8m2!3d35.6764225!4d139.650027!16zL20vMDdkZms?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Mar-May</span>
+          <span class="badge">Travel: 12h 45m</span>
+        </div>
+        <p>Neon lights and rich culture.</p>
+        <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 18°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/newyork.jpg" alt="New York">
+        <h3>New York</h3>
+        <div class="rating">★★★★☆ 4.3</div>
+        <a href="https://www.google.com/maps/place/New+York,+NY,+USA/@40.6971934,-74.3091541,10z/data=!3m1!4b1!4m6!3m5!1s0x89c24fa5d33f083b:0xc80b8f06e177fe62!8m2!3d40.7127753!4d-74.0059728!16zL20vMDJfMjg2?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Sep-Nov</span>
+          <span class="badge">Travel: 6h 15m</span>
+        </div>
+        <p>The city that never sleeps.</p>
+        <div class="weather"><i class="fas fa-cloud"></i> Avg 16°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/sydney.jpg" alt="Sydney">
+        <h3>Sydney</h3>
+        <div class="rating">★★★★☆ 4.4</div>
+        <a href="https://www.google.com/maps/place/Sydney+NSW,+Australia/@-33.8453476,150.2725565,9z/data=!3m1!4b1!4m6!3m5!1s0x6b129838f39a743f:0x3017d681632a850!8m2!3d-33.8688197!4d151.2092955!16zL20vMDZ5NTc?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Sep-Nov</span>
+          <span class="badge">Travel: 15h 10m</span>
+        </div>
+        <p>Opera House and sunny beaches.</p>
+        <div class="weather"><i class="fas fa-sun"></i> Avg 20°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/dubai.jpg" alt="Dubai">
+        <h3>Dubai</h3>
+        <div class="rating">★★★★☆ 4.1</div>
+        <a href="https://www.google.com/maps/place/Dubai+-+United+Arab+Emirates/@25.07581,54.5680261,9z/data=!3m1!4b1!4m6!3m5!1s0x3e5f43496ad9c645:0xbde66e5084295162!8m2!3d25.2048493!4d55.2707828!16zL20vMDFmMDhy?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Nov-Mar</span>
+          <span class="badge">Travel: 7h 45m</span>
+        </div>
+        <p>Luxury shopping and desert tours.</p>
+        <div class="weather"><i class="fas fa-sun"></i> Avg 30°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/cape-town.jpg" alt="Cape Town">
+        <h3>Cape Town</h3>
+        <div class="rating">★★★★☆ 4.3</div>
+        <a href="https://www.google.com/maps/place/Cape+Town,+South+Africa/@-33.9126409,17.9966414,9z/data=!3m1!4b1!4m6!3m5!1s0x1dcc500f8826eed7:0x687fe1fc2828aa87!8m2!3d-33.922087!4d18.4231418!16zL20vMDF5ajI?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Nov-Mar</span>
+          <span class="badge">Travel: 11h 30m</span>
+        </div>
+        <p>Mountains and coastal views.</p>
+        <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 18°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/london.jpg" alt="London">
+        <h3>London</h3>
+        <div class="rating">★★★★☆ 4.4</div>
+        <a href="https://www.google.com/maps/place/London,+UK/@51.528607,-0.4312362,10z/data=!3m1!4b1!4m6!3m5!1s0x47d8a00baf21de75:0x52963a5addd52a99!8m2!3d51.5072178!4d-0.1275862!16zL20vMDRqcGw?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: May-Sep</span>
+          <span class="badge">Travel: 3h 50m</span>
+        </div>
+        <p>Classic charm and modern energy.</p>
+        <div class="weather"><i class="fas fa-cloud"></i> Avg 15°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/istanbul.jpg" alt="Istanbul">
+        <h3>Istanbul</h3>
+        <div class="rating">★★★★☆ 4.2</div>
+        <a href="https://www.google.com/maps/place/Istanbul,+%C4%B0stanbul,+T%C3%BCrkiye/@41.0044794,28.3527698,9z/data=!3m1!4b1!4m6!3m5!1s0x14caa7040068086b:0xe1ccfe98bc01b0d0!8m2!3d41.0082376!4d28.9783589!16zL20vMDk5NDlt?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Apr-Jun</span>
+          <span class="badge">Travel: 4h 20m</span>
+        </div>
+        <p>Where East meets West.</p>
+        <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 17°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/rio.jpg" alt="Rio de Janeiro">
+        <h3>Rio de Janeiro</h3>
+        <div class="rating">★★★★☆ 4.3</div>
+        <a href="https://www.google.com/maps/search/rio/@41.0027952,28.3527577,9z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Dec-Mar</span>
+          <span class="badge">Travel: 10h 5m</span>
+        </div>
+        <p>Beaches and Carnival.</p>
+        <div class="weather"><i class="fas fa-sun"></i> Avg 26°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/singapore.jpg" alt="Singapore">
+        <h3>Singapore</h3>
+        <div class="rating">★★★★☆ 4.6</div>
+        <a href="https://www.google.com/maps/place/Singapore/@1.3146649,103.5145842,10z/data=!3m1!4b1!4m6!3m5!1s0x31da11238a8b9375:0x887869cf52abf5c4!8m2!3d1.352083!4d103.819836!16zL20vMDZ0MnQ?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Feb-Apr</span>
+          <span class="badge">Travel: 13h 30m</span>
+        </div>
+        <p>Futuristic cityscapes.</p>
+        <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 27°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/amsterdam.jpg" alt="Amsterdam">
+        <h3>Amsterdam</h3>
+        <div class="rating">★★★★☆ 4.4</div>
+        <a href="https://www.google.com/maps/place/Amsterdam,+Netherlands/@52.3546265,4.5743238,10z/data=!3m1!4b1!4m6!3m5!1s0x47c63fb5949a7755:0x6600fd4cb7c0af8d!8m2!3d52.3675734!4d4.9041389!16zL20vMGszcA?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Apr-Jun</span>
+          <span class="badge">Travel: 4h 20m</span>
+        </div>
+        <p>Canals and bicycles everywhere.</p>
+        <div class="weather"><i class="fas fa-cloud"></i> Avg 14°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/barcelona.jpg" alt="Barcelona">
+        <h3>Barcelona</h3>
+        <div class="rating">★★★★☆ 4.5</div>
+        <a href="https://www.google.com/maps/place/Barcelona,+Spain/@41.392808,1.9753797,11z/data=!3m1!4b1!4m6!3m5!1s0x12a49816718e30e5:0x44b0fb3d4f47660a!8m2!3d41.3873974!4d2.168568!16zL20vMDFmNjI?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: May-Jun</span>
+          <span class="badge">Travel: 2h 50m</span>
+        </div>
+        <p>Architecture and art scene.</p>
+        <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 20°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/moscow.jpg" alt="Moscow">
+        <h3>Moscow</h3>
+        <div class="rating">★★★★☆ 4.1</div>
+        <a href="https://www.google.com/maps/place/Moscow,+Russia/@55.5807296,36.7258924,9z/data=!3m1!4b1!4m6!3m5!1s0x46b54afc73d4b0c9:0x3d44d6cc5757cf4c!8m2!3d55.7568721!4d37.6150527!16zL20vMDRzd2Q?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: May-Sep</span>
+          <span class="badge">Travel: 4h 10m</span>
+        </div>
+        <p>Majestic Red Square and Kremlin.</p>
+        <div class="weather"><i class="fas fa-cloud"></i> Avg 13°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/seoul.jpg" alt="Seoul">
+        <h3>Seoul</h3>
+        <div class="rating">★★★★☆ 4.4</div>
+        <a href="https://www.google.com/maps/place/Seoul,+South+Korea/data=!3m1!4b1!4m6!3m5!1s0x357ca2012d5c39cf:0x7e11eca1405bf29b!8m2!3d37.550263!4d126.9970831!16zL20vMGhzcWY?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Apr-Jun</span>
+          <span class="badge">Travel: 12h 15m</span>
+        </div>
+        <p>Tech and tradition blended.</p>
+        <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 16°C</div>
+      </div>
+
+      <div class="card">
+        <img src="images/cairo.jpg" alt="Cairo">
+        <h3>Cairo</h3>
+        <div class="rating">★★★★☆ 4.0</div>
+        <a href="https://www.google.com/maps/place/Cairo,+Cairo+Governorate,+Egypt/@30.0596113,31.1760627,12z/data=!3m1!4b1!4m6!3m5!1s0x14583fa60b21beeb:0x79dfb296e8423bba!8m2!3d30.0444196!4d31.2357116!16zL20vMDF3MnY?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+        <div class="badges">
+          <span class="badge">Best: Oct-Apr</span>
+          <span class="badge">Travel: 5h 30m</span>
+        </div>
+        <p>Explore the Pyramids of Giza.</p>
+        <div class="weather"><i class="fas fa-sun"></i> Avg 25°C</div>
+      </div>
+
+      <div class="card">
+  <img src="images/canada.jpg" alt="Canada">
+  <h3>Canada</h3>
+  <div class="rating">★★★★☆ 4.3</div>
+  <a href="https://www.google.com/maps/place/Canada/@56,-96,3z/data=!3m1!4b1!4m6!3m5!1s0x4b0d03d337cc6ad9:0x9968b72aa2438fa5!8m2!3d56.130366!4d-106.346771!16zL20vMGQwNjBn?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+  <div class="badges">
+    <span class="badge">Best: Jun–Sep</span>
+    <span class="badge">Travel: 8h 15m</span>
+  </div>
+  <p>Stunning nature and vibrant cities.</p>
+  <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 17°C</div>
+</div>
+
+<div class="card">
+  <img src="images/greece.jpg" alt="Greece">
+  <h3>Greece</h3>
+  <div class="rating">★★★★☆ 4.5</div>
+  <a href="https://www.google.com/maps/place/Greece/@37.6858167,13.7227047,5z/data=!3m1!4b1!4m6!3m5!1s0x135b4ac711716c63:0x363a1775dc9a2d1d!8m2!3d39.074208!4d21.824312!16zL20vMDM1cXk?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+  <div class="badges">
+    <span class="badge">Best: May–Sep</span>
+    <span class="badge">Travel: 6h 40m</span>
+  </div>
+  <p>Islands, ruins, and Mediterranean charm.</p>
+  <div class="weather"><i class="fas fa-sun"></i> Avg 26°C</div>
+</div>
+
+<div class="card">
+  <img src="images/japan.jpg" alt="Japan">
+  <h3>Japan</h3>
+  <div class="rating">★★★★★ 4.9</div>
+  <a href="https://www.google.com/maps/place/Japan/@31.6771287,115.7282192,4z/data=!3m1!4b1!4m6!3m5!1s0x34674e0fd77f192f:0xf54275d47c665244!8m2!3d36.204824!4d138.252924!16zL20vMDNfM2Q?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+  <div class="badges">
+    <span class="badge">Best: Mar–May</span>
+    <span class="badge">Travel: 13h 00m</span>
+  </div>
+  <p>Tradition meets cutting-edge tech.</p>
+  <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 19°C</div>
+</div>
+
+<div class="card">
+  <img src="images/italy.jpg" alt="Italy">
+  <h3>Italy</h3>
+  <div class="rating">★★★★☆ 4.6</div>
+  <a href="https://www.google.com/maps/place/Italy/@40.8201648,2.1227829,5z/data=!3m1!4b1!4m6!3m5!1s0x12d4fe82448dd203:0xe22cf55c24635e6f!8m2!3d41.87194!4d12.56738!16zL20vMDNyamo?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+  <div class="badges">
+    <span class="badge">Best: Apr–Jun</span>
+    <span class="badge">Travel: 7h 20m</span>
+  </div>
+  <p>History, art, and irresistible cuisine.</p>
+  <div class="weather"><i class="fas fa-sun"></i> Avg 22°C</div>
+</div>
+
+<div class="card">
+  <img src="images/thailand.jpg" alt="Thailand">
+  <h3>Thailand</h3>
+  <div class="rating">★★★★☆ 4.4</div>
+  <a href="https://www.google.com/maps/place/Thailand/@12.9959137,96.1913854,6z/data=!3m1!4b1!4m6!3m5!1s0x304d8df747424db1:0x9ed72c880757e802!8m2!3d15.870032!4d100.992541!16zL20vMDdmMXg?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-link"><i class="fas fa-map-marker-alt"></i>View on map</a>
+  <div class="badges">
+    <span class="badge">Best: Nov–Feb</span>
+    <span class="badge">Travel: 10h 50m</span>
+  </div>
+  <p>Temples, beaches, and street food delights.</p>
+  <div class="weather"><i class="fas fa-cloud-sun"></i> Avg 29°C</div>
+</div>
+
+
+    </div>
+    <div style="text-align: center;">
+      <a href="index.html" class="btn-back">← Back to Home</a>
+    </div>
+  </div>
+  <br>
+<footer class="minimal-footer">
+  <div class="footer-content">
+    
+    <!-- Column 1: Logo / Description -->
+    <div class="footer-section about">
+      <h2>ExploreWorld</h2>
+      <p>Discover destinations, plan adventures, and travel smarter.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-section links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Newsletter -->
+    <div class="footer-section newsletter">
+      <h3>Stay Updated</h3>
+      <form>
+        <input type="email" placeholder="Your Email" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+
+    <!-- Column 4: Icons -->
+    <div class="footer-section icons">
+      <h3>Follow Us</h3>
+      <div class="footer-icons">
+        <a href="https://www.facebook.com/share/1AYFnFTziu/" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com/JustExplore_?t=w_iL4qOniwwjg16J1FARvw&s=09" title="Twitter" target="_blank"><i class="fab fa-twitter" ></i></a>
+        <a href="https://www.instagram.com/explore_world_by_love?igsh=YnRiNnM4ejdkc3Zh" title="Instagram" target="_blank"><i class="fab fa-instagram" ></i></a>
+        <a href="https://youtube.com/@exploretheworld4k?si=Rrhw7Xi-J4LqUfbB" title="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 ExploreWorld — All rights reserved.</p>
+  </div>
+</footer>
+<!-- Login Modal -->
+  <div id="loginModal" class="modal">
+  <div class="modal-content">
+    <h2>Login</h2>
+    <form method="POST" action="login.php">
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="#" onclick="switchModal('loginModal','signupModal')">Sign Up</a></p>
+  </div>
+</div>
+
+
+  <!-- Sign Up Modal -->
+  <div id="signupModal" class="modal">
+  <div class="modal-content">
+    <h2>Sign Up</h2>
+    <form method="POST" action="signup.php">
+      <input type="text" name="username" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button class="btn" type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="#" onclick="switchModal('signupModal','loginModal')">Login</a></p>
+  </div>
+</div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    function switchModal(hideId, showId) {
+      closeModal(hideId);
+      openModal(showId);
+    }
+    window.onclick = function (event) {
+      ['loginModal', 'signupModal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (event.target == modal) modal.style.display = 'none';
+      });
+    };
+
+   
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+
+
+
+// Modal Handling
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal() {
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.style.display = 'none';
+  });
+}
+
+window.onclick = function(event) {
+  document.querySelectorAll('.modal').forEach(modal => {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+};
+
+  </script>
+
+</body>
+</html>
